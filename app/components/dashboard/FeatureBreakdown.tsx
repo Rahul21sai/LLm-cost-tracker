@@ -9,37 +9,43 @@ interface FeatureBreakdownProps {
 }
 
 export default function FeatureBreakdown({ data }: FeatureBreakdownProps) {
-  const maxCost = Math.max(...data.map((item) => item.cost), 0.01);
+  const maxCost = Math.max(...data.map((i) => i.cost), 0.0001);
 
   return (
-    <div className="bg-white dark:bg-gray-800 rounded-lg shadow p-6 border border-gray-200 dark:border-gray-700">
-      <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
+    <div className="apple-card p-6">
+      <h3 className="text-[15px] font-semibold tracking-tight text-[#1d1d1f] mb-6">
         Cost by Feature
       </h3>
-      <div className="space-y-4">
+      <div className="space-y-5">
         {data.length === 0 ? (
-          <p className="text-sm text-gray-500 dark:text-gray-400">
-            No feature data available. Add feature tags to your API calls to see breakdown.
+          <p className="text-[13px] text-[#86868b]">
+            No feature data yet. Pass{" "}
+            <code className="font-mono text-[11px] bg-gray-100 px-1 py-0.5 rounded">
+              feature:
+            </code>{" "}
+            in your{" "}
+            <code className="font-mono text-[11px] bg-gray-100 px-1 py-0.5 rounded">
+              trackedChat()
+            </code>{" "}
+            calls.
           </p>
         ) : (
-          data.map((item, index) => (
-            <div key={index} className="space-y-2">
-              <div className="flex items-center justify-between">
-                <span className="text-sm font-medium text-gray-900 dark:text-white">
-                  {item.feature}
-                </span>
+          data.map((item, i) => (
+            <div key={i} className="space-y-1.5">
+              <div className="flex items-center justify-between text-[13px]">
+                <span className="font-medium text-[#1d1d1f]">{item.feature}</span>
                 <div className="text-right">
-                  <div className="text-sm font-semibold text-gray-900 dark:text-white">
+                  <span className="font-semibold text-[#1d1d1f]">
                     ${item.cost.toFixed(4)}
-                  </div>
-                  <div className="text-xs text-gray-500 dark:text-gray-400">
+                  </span>
+                  <span className="ml-2 text-[11px] text-[#86868b]">
                     {item.calls.toLocaleString()} calls
-                  </div>
+                  </span>
                 </div>
               </div>
-              <div className="w-full bg-gray-200 dark:bg-gray-700 rounded-full h-2">
+              <div className="w-full h-1.5 bg-gray-100 rounded-full overflow-hidden">
                 <div
-                  className="h-2 rounded-full bg-indigo-500"
+                  className="h-full rounded-full bg-[#0066cc]"
                   style={{ width: `${(item.cost / maxCost) * 100}%` }}
                 />
               </div>
